@@ -1,0 +1,9 @@
+build/
+cmake-build-*/
+tictactoe_trap_rl
+test_engine
+*.o
+*.exe
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.16)
+project(tictactoe_trap_rl VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_library(tictactoe_core INTERFACE)
+target_include_directories(tictactoe_core INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+
+add_executable(tictactoe_trap_rl src/main.cpp)
+target_link_libraries(tictactoe_trap_rl PRIVATE tictactoe_core)
+if (MSVC)
+  target_compile_options(tictactoe_trap_rl PRIVATE /O2 /W4)
+else()
+  target_compile_options(tictactoe_trap_rl PRIVATE -O3 -Wall -Wextra -Wpedantic)
+endif()
+
+enable_testing()
+add_executable(test_engine tests/test_engine.cpp)
+target_link_libraries(test_engine PRIVATE tictactoe_core)
+if (MSVC)
+  target_compile_options(test_engine PRIVATE /O2 /W4)
+else()
+  target_compile_options(test_engine PRIVATE -O3 -Wall -Wextra -Wpedantic)
+endif()
+add_test(NAME EngineInvariantTests COMMAND test_engine)
